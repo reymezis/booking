@@ -53,3 +53,19 @@ server.listen(3000, () => {
   console.log('Server running on port 3000');
 });
 
+const gracefulShutdown = () => {
+  server.close(async () => {
+    try {
+      await redis.quit();
+      console.log('Shutdown complete');
+      process.exit(0);
+    } catch (e) {
+      console.error('Error during DB shutdown', e);
+      process.exit(1);
+    }
+  });
+  setTimeout(() => process.exit(1), 100000).unref();
+};
+
+process.on("SIGTERM", () => gracefulShutdown());
+process.on("SIGINT", () => gracefulShutdown());
