@@ -18,7 +18,8 @@
     "build": "rm -rf ./dist && tsc",
     "start": "node dist/server.js",
     "dev": "npx tsx --watch src/server.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest",
+    "test-stress": "node tests/stress.js"
   },
   "dependencies": {
     "dotenv": "^17.3.1",
@@ -28,6 +29,9 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/ioredis": "^4.28.10",
+    "@types/supertest": "^7.2.0",
+    "autocannon": "^8.0.0",
+    "supertest": "^7.2.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"

@@ -2,7 +2,7 @@ import express from 'express';
 import * as http from 'http';
 import { Redis } from 'ioredis';
 
-interface IReserveResponse {
+export interface IReserveResponse {
   success: boolean;
   user_id: string | number;
   seat_id: string | number;
@@ -13,7 +13,7 @@ const redis = new Redis({
   port: parseInt(process.env.REDIS_PORT ?? "6379", 10),
 });
 
-const app = express();
+export const app = express();
 app.use(express.json({ limit: "10kb" }));
 
 app.post('/reserve', async (req, res) => {

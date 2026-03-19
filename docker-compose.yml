@@ -4,6 +4,13 @@ services:
     ports:
       - "6379:6379"
     restart: "no"
+    command: >
+      redis-server
+        --appendonly yes
+        --appendfsync everysec
+        --maxmemory 1gb
+        --maxmemory-policy noeviction
+        --loglevel warning
     env_file:
       - .env
     volumes:
